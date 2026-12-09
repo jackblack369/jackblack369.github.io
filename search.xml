@@ -39,14 +39,14 @@
 <td>$4.25</td>
 </tr>
 <tr>
-<td>z-ai/glm-5.3</td>
+<td>z-ai/glm-5.4</td>
 <td>$1.4</td>
 <td>$4.4</td>
 </tr>
 <tr>
-<td>qwen/qwen3.8-max-0902</td>
-<td>$2</td>
-<td>$6</td>
+<td>qwen/qwen4-max</td>
+<td>$1.5</td>
+<td>$4.5</td>
 </tr>
 <tr>
 <td>x-ai/grok-4.7</td>
@@ -69,12 +69,12 @@
 <td>$0.75</td>
 </tr>
 <tr>
-<td>openai/gpt-6.1-terra</td>
+<td>openai/gpt-6.2-terra</td>
 <td>$2</td>
 <td>$7.5</td>
 </tr>
 <tr>
-<td>openai/gpt-6.1-sol</td>
+<td>openai/gpt-6.2-sol</td>
 <td>$4</td>
 <td>$15</td>
 </tr>
@@ -104,9 +104,9 @@
 <td>$20</td>
 </tr>
 <tr>
-<td>anthropic/claude-fable-5.1:google-vertex</td>
-<td>$10</td>
-<td>$50</td>
+<td>anthropic/claude-fable-5.2:google-vertex</td>
+<td>$8</td>
+<td>$40</td>
 </tr>
 <tr>
 <td></td>
@@ -2572,7 +2572,10 @@
 <h1 id="troubleshooting"><a href="#troubleshooting" class="headerlink" title="troubleshooting"></a>troubleshooting</h1><h2 id="ModuleNotFoundError-No-module-named-‘ansible-module-utils-six-moves"><a href="#ModuleNotFoundError-No-module-named-‘ansible-module-utils-six-moves" class="headerlink" title="ModuleNotFoundError: No module named ‘ansible.module_utils.six.moves"></a>ModuleNotFoundError: No module named ‘ansible.module_utils.six.moves</h2><blockquote>
 <p>Ubuntu 24.04 system default  python3 -&gt; python3.12 </p>
 </blockquote>
-<p><strong>install python10</strong></p>
+<h3 id="Plan-1-on-controller-node"><a href="#Plan-1-on-controller-node" class="headerlink" title="Plan 1: on controller node"></a>Plan 1: on controller node</h3><p><strong>Patch Six on Control Node</strong></p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">cp -a /usr/lib/python3/dist-packages/ansible/module_utils/six/__init__.py \</span><br><span class="line">      /usr/lib/python3/dist-packages/ansible/module_utils/six/__init__.py.bak</span><br><span class="line"></span><br><span class="line">cp /usr/lib/python3/dist-packages/six.py \</span><br><span class="line">   /usr/lib/python3/dist-packages/ansible/module_utils/six/__init__.py</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h3 id="Plan-2-on-work-node"><a href="#Plan-2-on-work-node" class="headerlink" title="Plan 2 on work node"></a>Plan 2 on work node</h3><p><strong>install python10</strong></p>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># optional: chmod 1777 /tmp</span></span><br><span class="line"></span><br><span class="line">DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=l</span><br><span class="line">apt update</span><br><span class="line">apt install -y software-properties-common</span><br><span class="line">add-apt-repository -y ppa:deadsnakes/ppa</span><br><span class="line">apt update</span><br><span class="line">apt install -y python3.10</span><br><span class="line"></span><br><span class="line"><span class="comment"># check</span></span><br><span class="line">python3 --version               <span class="comment"># Python 3.12.3 (unchanged)</span></span><br><span class="line">/usr/bin/python3.10 --version   <span class="comment"># Python 3.10.x</span></span><br></pre></td></tr></table></figure>
 
 <p><strong>config ansible_python_interpreter</strong></p>
@@ -15238,6 +15241,8 @@
 </blockquote>
 <figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># install</span></span><br><span class="line">brew install epr</span><br><span class="line"></span><br><span class="line"><span class="comment"># use</span></span><br><span class="line">epr /path/to/file</span><br></pre></td></tr></table></figure>
 
+<h1 id="book"><a href="#book" class="headerlink" title="book"></a>book</h1><h2 id="zlib-cli"><a href="#zlib-cli" class="headerlink" title="zlib-cli"></a>zlib-cli</h2><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># Find a working domain</span></span><br><span class="line">zlib doctor</span><br><span class="line"></span><br><span class="line"><span class="comment"># Log in</span></span><br><span class="line">zlib login --domain &lt;domain&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># Start</span></span><br><span class="line">zlib tui</span><br></pre></td></tr></table></figure>
+
 <h2 id="Bookokrat"><a href="#Bookokrat" class="headerlink" title="Bookokrat"></a><a href="https://github.com/bugzmanov/bookokrat">Bookokrat</a></h2><blockquote>
 <p>A terminal EPUB / PDF Book Reader (+djvu)</p>
 </blockquote>
@@ -21010,6 +21015,30 @@ So later in the script, you can safely loop through options using:
       </categories>
       <tags>
         <tag>Habit</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>OpenCode</title>
+    <url>/2026/11/30/AI%20Agent-OpenCode/</url>
+    <content><![CDATA[<h1 id="config"><a href="#config" class="headerlink" title="config"></a>config</h1><p>OpenCode applies these files from lowest to highest precedence:</p>
+<ol>
+<li><code>~/.config/opencode/opencode.json</code></li>
+<li><code>/path/to/project/opencode.json</code></li>
+<li><code>/path/to/project/packages/web/opencode.json</code></li>
+<li><code>/etc/opencode/opencode.json</code></li>
+</ol>
+<h1 id="provider"><a href="#provider" class="headerlink" title="provider"></a><a href="https://opencode.ai/docs/providers/#claude-agent">provider</a></h1><p><a href="https://models.dev/providers/">models.dev</a></p>
+<p><strong>opencode.jsonc</strong></p>
+<figure class="highlight json"><table><tr><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  <span class="attr">&quot;$schema&quot;</span>: <span class="string">&quot;https://opencode.ai/config.json&quot;</span>,</span><br><span class="line">  <span class="attr">&quot;providers&quot;</span>: &#123;</span><br><span class="line">    <span class="attr">&quot;acme&quot;</span>: &#123;</span><br><span class="line">      <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Acme&quot;</span>,</span><br><span class="line">      <span class="attr">&quot;env&quot;</span>: [<span class="string">&quot;ACME_API_KEY&quot;</span>],</span><br><span class="line">      <span class="attr">&quot;package&quot;</span>: <span class="string">&quot;@opencode/ai/providers/openai-compatible&quot;</span>,</span><br><span class="line">      <span class="attr">&quot;settings&quot;</span>: &#123;</span><br><span class="line">        <span class="attr">&quot;baseURL&quot;</span>: <span class="string">&quot;https://llm.acme.example/v1&quot;</span>,</span><br><span class="line">      &#125;,</span><br><span class="line">      <span class="attr">&quot;models&quot;</span>: &#123;</span><br><span class="line">        <span class="attr">&quot;qwen3-coder&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Qwen 3 Coder&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">      &#125;,</span><br><span class="line">    &#125;,</span><br><span class="line">  &#125;,</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h2 id="zenmux"><a href="#zenmux" class="headerlink" title="zenmux"></a><a href="https://zenmux.ai/docs/best-practices/opencode.html#install-opencode">zenmux</a></h2><figure class="highlight json"><table><tr><td class="code"><pre><span class="line">&#123;</span><br><span class="line">  <span class="attr">&quot;$schema&quot;</span>: <span class="string">&quot;https://opencode.ai/config.json&quot;</span>,</span><br><span class="line">  <span class="attr">&quot;model&quot;</span>: <span class="string">&quot;zenmux/claude-sonnet-5.5&quot;</span>,</span><br><span class="line">  <span class="attr">&quot;providers&quot;</span>: &#123;</span><br><span class="line">    <span class="attr">&quot;zenmux&quot;</span>: &#123;</span><br><span class="line">      <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;ZenMux&quot;</span>,</span><br><span class="line">      <span class="attr">&quot;env&quot;</span>: [<span class="string">&quot;ZENMUX_API_KEY&quot;</span>],</span><br><span class="line">      <span class="attr">&quot;package&quot;</span>: <span class="string">&quot;@opencode/ai/providers/openai-compatible&quot;</span>,</span><br><span class="line">      <span class="attr">&quot;settings&quot;</span>: &#123;</span><br><span class="line">        <span class="attr">&quot;baseURL&quot;</span>: <span class="string">&quot;https://zenmux.ai/api/v1&quot;</span>,</span><br><span class="line">      &#125;,</span><br><span class="line">      <span class="attr">&quot;models&quot;</span>: &#123;</span><br><span class="line">        <span class="attr">&quot;deepseek-v4.1-flash&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;deepseek/deepseek-v4.1-flash&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;DeepSeek V4.1 Flash&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;muse-spark-1.3&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;meta/muse-spark-1.3&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Meta Muse Spark 1.3&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;glm-5.3&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;z-ai/glm-5.4&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Z.AI GLM 5.4&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;qwen3.8-max-0902&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;qwen/qwen4-max&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Qwen 4 Max&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;grok-4.7&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;x-ai/grok-4.7&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;xAI Grok 4.7&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;kimi-k3.1-pro&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;moonshotai/kimi-k3.1-pro&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Moonshot Kimi K3.1 Pro&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;gpt-6-luna&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;openai/gpt-6-luna&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;OpenAI GPT-6 Luna&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;gpt-6.2-terra&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;openai/gpt-6.2-terra&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;OpenAI GPT-6.2 Terra&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;gpt-6.2-sol&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;openai/gpt-6.2-sol&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;OpenAI GPT-6.2 Sol&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;gpt-6-astra&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;openai/gpt-6-astra&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;OpenAI GPT-6 Astra&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;claude-haiku-5.5&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;anthropic/claude-haiku-5.5&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Anthropic Claude Haiku 5.5&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;compatibility&quot;</span>: &#123;</span><br><span class="line">            <span class="attr">&quot;cacheFormat&quot;</span>: <span class="string">&quot;anthropic&quot;</span>,</span><br><span class="line">          &#125;,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;claude-sonnet-5.5&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;anthropic/claude-sonnet-5.5&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Anthropic Claude Sonnet 5.5&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;compatibility&quot;</span>: &#123;</span><br><span class="line">            <span class="attr">&quot;cacheFormat&quot;</span>: <span class="string">&quot;anthropic&quot;</span>,</span><br><span class="line">          &#125;,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;claude-opus-5.5&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;anthropic/claude-opus-5.5&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Anthropic Claude Opus 5.5&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;compatibility&quot;</span>: &#123;</span><br><span class="line">            <span class="attr">&quot;cacheFormat&quot;</span>: <span class="string">&quot;anthropic&quot;</span>,</span><br><span class="line">          &#125;,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;claude-fable-5.1&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;anthropic/claude-fable-5.2&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Anthropic Claude Fable 5.2&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;compatibility&quot;</span>: &#123;</span><br><span class="line">            <span class="attr">&quot;cacheFormat&quot;</span>: <span class="string">&quot;anthropic&quot;</span>,</span><br><span class="line">          &#125;,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;gemini-4-neon&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;google/gemini-4-neon&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Google Gemini 4 Neon&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">        <span class="attr">&quot;gemini-4-carbon&quot;</span>: &#123;</span><br><span class="line">          <span class="attr">&quot;modelID&quot;</span>: <span class="string">&quot;google/gemini-4-carbon&quot;</span>,</span><br><span class="line">          <span class="attr">&quot;name&quot;</span>: <span class="string">&quot;Google Gemini 4 Carbon&quot;</span>,</span><br><span class="line">        &#125;,</span><br><span class="line">      &#125;,</span><br><span class="line">    &#125;,</span><br><span class="line">  &#125;,</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+]]></content>
+      <categories>
+        <category>AI</category>
+      </categories>
+      <tags>
+        <tag>Agent</tag>
       </tags>
   </entry>
 </search>
