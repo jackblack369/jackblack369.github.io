@@ -425,7 +425,16 @@
 <li><p>The <strong>DeepSeek-R1-Distill-Qwen-14B</strong> model would then represent a <strong>customized, efficient version of Qwen-14B</strong>, fine-tuned for certain tasks with the DeepSeek framework added in.</p>
 </li>
 </ul>
-<h1 id="ollama"><a href="#ollama" class="headerlink" title="ollama"></a>ollama</h1><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line"></span><br></pre></td></tr></table></figure>
+<h1 id="ollama"><a href="#ollama" class="headerlink" title="ollama"></a>ollama</h1><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">```</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> lookatmyquant</span></span><br><span class="line"></span><br><span class="line">**install**</span><br><span class="line"></span><br><span class="line">```bash</span><br><span class="line">cd /path/to/repo/lookatmyquant</span><br><span class="line">uv tool install --python 3.12 .</span><br></pre></td></tr></table></figure>
+
+<p><strong>verify</strong></p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># Quick verification (3.6 GB download)</span></span><br><span class="line">lamq generate shinmegamiboson/Qwen3.5-4B-LookAtMyQuant-Turbo4-3.6GB \</span><br><span class="line">    -p <span class="string">&quot;Write a Python function merge_sorted_intervals(intervals) that merges overlapping half-open integer intervals [start, end) in O(n log n) time.&quot;</span> \</span><br><span class="line">    --stats</span><br><span class="line">    </span><br><span class="line"><span class="comment"># Daily driver on 32 GB RAM (14.0 GB download)</span></span><br><span class="line">lamq generate shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.0GB \</span><br><span class="line">    -p <span class="string">&quot;What is 17 times 23? Show the steps.&quot;</span> --stats</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p><strong>server model</strong></p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># Serve a model </span></span><br><span class="line">lamq serve shinmegamiboson/Qwen4-35B-A3B-LookAtMyQuant-14.0GB --port 8080</span><br><span class="line">or</span><br><span class="line">lamq serve shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-5.4GB \</span><br><span class="line">    --drafter shinmegamiboson/Inkling-2-Mini-LookAtMyQuant-drafter --port 8080 --ui</span><br><span class="line"></span><br><span class="line"><span class="comment"># test </span></span><br><span class="line">curl http://localhost:8080/v1/chat/completions -H <span class="string">&#x27;Content-Type: application/json&#x27;</span> \</span><br><span class="line">    -d <span class="string">&#x27;&#123;&quot;messages&quot;: [&#123;&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is 17 times 23?&quot;&#125;], &quot;reasoning_effort&quot;: &quot;low&quot;&#125;&#x27;</span></span><br><span class="line">    </span><br><span class="line">curl -s http://127.0.0.1:8080/v1/chat/completions \</span><br><span class="line">  -H <span class="string">&quot;Content-Type: application/json&quot;</span> \</span><br><span class="line">  -d <span class="string">&#x27;&#123;</span></span><br><span class="line"><span class="string">    &quot;messages&quot;: [&#123;&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Introduce yourself&quot;&#125;]</span></span><br><span class="line"><span class="string">  &#125;&#x27;</span> | jq .</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p><strong>other</strong></p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># default model storage path</span></span><br><span class="line"><span class="variable">$HOME</span>/.cache/huggingface/hub</span><br></pre></td></tr></table></figure>
 
 ]]></content>
       <categories>
@@ -15075,8 +15084,6 @@
 <li><p>查看指定进程pid的占用端口</p>
 <figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">lsof -i -P -n | grep LISTEN | grep &#123;pid&#125;</span><br></pre></td></tr></table></figure></li>
 </ul>
-<h2 id="monitor"><a href="#monitor" class="headerlink" title="monitor"></a>monitor</h2><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">sudo asitop --interval 10</span><br></pre></td></tr></table></figure>
-
 <h2 id="memory"><a href="#memory" class="headerlink" title="memory"></a>memory</h2><p><code>top -l 1 | head -n 10</code></p>
 <h2 id="finder"><a href="#finder" class="headerlink" title="finder"></a>finder</h2><p>快速定位目录 Shift + Command + G</p>
 <p>显示隐藏文件 Shift + Command + .</p>
@@ -15128,9 +15135,6 @@
 </blockquote>
 <figure class="highlight shell"><table><tr><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> Basic conversion</span></span><br><span class="line">pandoc document.docx -o document.md</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> GitHub Flavored Markdown (GFM)</span></span><br><span class="line">pandoc document.docx -t gfm -o document.md</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> Extract embedded images to a folder</span></span><br><span class="line">pandoc document.docx --extract-media=./images -o document.md</span><br></pre></td></tr></table></figure>
 
-<h2 id="btop"><a href="#btop" class="headerlink" title="btop"></a>btop</h2><blockquote>
-<p>A monitor of resources</p>
-</blockquote>
 <h1 id="soft"><a href="#soft" class="headerlink" title="soft"></a>soft</h1><p><a href="https://github.com/jaywcjlove/awesome-mac?tab=readme-ov-file#markdown-tools">awesome-mac</a></p>
 <h2 id="wechat"><a href="#wechat" class="headerlink" title="wechat"></a>wechat</h2><ul>
 <li><p>在系统语言设置english的情况下，设置微信的language</p>
@@ -15269,7 +15273,17 @@
 <td></td>
 </tr>
 </tbody></table>
-<h1 id="gpu"><a href="#gpu" class="headerlink" title="gpu"></a>gpu</h1><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">sudo asitop --interval 10</span><br></pre></td></tr></table></figure>
+<h1 id="monitor"><a href="#monitor" class="headerlink" title="monitor"></a>monitor</h1><h2 id="btop"><a href="#btop" class="headerlink" title="btop"></a>btop</h2><blockquote>
+<p><a href="https://github.com/aristocratos/btop">https://github.com/aristocratos/btop</a></p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">brew install btop</span><br></pre></td></tr></table></figure>
+
+<h2 id="macmon"><a href="#macmon" class="headerlink" title="macmon"></a>macmon</h2><blockquote>
+<p><a href="https://github.com/vladkens/macmon">https://github.com/vladkens/macmon</a></p>
+</blockquote>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">brew install macmon</span><br></pre></td></tr></table></figure>
+
+<h2 id="asitop"><a href="#asitop" class="headerlink" title="asitop"></a>asitop</h2><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> install</span></span><br><span class="line">pip install --upgrade pip</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> startup</span></span><br><span class="line">sudo asitop --interval 10</span><br></pre></td></tr></table></figure>
 
 <h1 id="image"><a href="#image" class="headerlink" title="image"></a>image</h1><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># Resize/compress the WebP</span></span><br><span class="line">cwebp -q 62 /path/to/source.webp -o /path/to/target.webp</span><br><span class="line"></span><br><span class="line"><span class="comment"># Convert WebP → PNG</span></span><br><span class="line">dwebp /path/to/source.webp -o /path/to/target.png</span><br><span class="line"></span><br><span class="line"><span class="comment"># Resize/compress the PNG</span></span><br><span class="line">sips -Z 2880 /path/to/source.png</span><br></pre></td></tr></table></figure>
 
@@ -17002,7 +17016,7 @@
 </ul>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">pip install --force-reinstall uvicorn</span><br></pre></td></tr></table></figure>
 
-]]></content>
+<h1 id="uv"><a href="#uv" class="headerlink" title="uv"></a>uv</h1>]]></content>
       <categories>
         <category>python</category>
       </categories>
