@@ -4053,7 +4053,7 @@
 </blockquote>
 <figure class="highlight shell"><table><tr><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> <span class="built_in">enable</span> rgw</span></span><br><span class="line">ceph mgr module enable rgw</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> config rgw name e.g. foo</span></span><br><span class="line">ceph orch apply rgw foo</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> lable host</span> </span><br><span class="line">ceph orch host label add gwhost1 rgw  # the &#x27;rgw&#x27; label can be anything</span><br><span class="line">ceph orch host label add gwhost2 rgw</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> apply</span></span><br><span class="line">ceph orch apply rgw foo &#x27;--placement=label:rgw count-per-host:2&#x27; --port=8000</span><br></pre></td></tr></table></figure>
 
-<h1 id="radosgw-admin"><a href="#radosgw-admin" class="headerlink" title="radosgw-admin"></a>radosgw-admin</h1><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> create user</span></span><br><span class="line">radosgw-admin user create --uid=dongwei --display-name=&quot;Dongwei User&quot;</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> check user</span></span><br><span class="line">radosgw-admin user info --uid=dongwei</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> check bucket info</span></span><br><span class="line">radosgw-admin bucket stats --bucket=&lt;bucket-name&gt;</span><br><span class="line">or </span><br><span class="line">radosgw-admin metadata get bucket:&lt;bucket&gt;</span><br></pre></td></tr></table></figure>
+<h1 id="bucket"><a href="#bucket" class="headerlink" title="bucket"></a>bucket</h1><h2 id="radosgw-admin"><a href="#radosgw-admin" class="headerlink" title="radosgw-admin"></a>radosgw-admin</h2><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> create user</span></span><br><span class="line">radosgw-admin user create --uid=dongwei --display-name=&quot;Dongwei User&quot;</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> check user</span></span><br><span class="line">radosgw-admin user info --uid=dongwei</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> check bucket info</span></span><br><span class="line">radosgw-admin bucket stats --bucket=&lt;bucket-name&gt;</span><br><span class="line">or </span><br><span class="line">radosgw-admin metadata get bucket:&lt;bucket&gt;</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> list bucket</span></span><br><span class="line">radosgw-admin bucket list</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> Buckets owned by a specific user</span></span><br><span class="line">radosgw-admin bucket list --uid=&lt;user_id&gt;</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> All buckets from metadata directly</span></span><br><span class="line">radosgw-admin metadata list bucket</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> verify a bucket</span></span><br><span class="line">radosgw-admin bucket stats --bucket=&lt;bucket_name&gt;</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> inspect stats <span class="keyword">for</span> every bucket at once</span></span><br><span class="line">radosgw-admin bucket stats</span><br></pre></td></tr></table></figure>
 
 <h1 id="monitor"><a href="#monitor" class="headerlink" title="monitor"></a>monitor</h1><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">ceph mon dump</span><br><span class="line"><span class="meta">#</span><span class="bash"> &lt;mon-ip&gt;:6789</span></span><br></pre></td></tr></table></figure>
 
@@ -5069,6 +5069,8 @@
     <title>conda</title>
     <url>/2024/03/14/conda/</url>
     <content><![CDATA[<h1 id="install"><a href="#install" class="headerlink" title="install"></a>install</h1><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line"><span class="meta">#</span><span class="bash"> download binary</span></span><br><span class="line">mkdir -p ~/miniconda3</span><br><span class="line">wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda3/miniconda.sh</span><br><span class="line">bash ~/miniconda3/miniconda.sh -b -u -p ~/miniconda3</span><br><span class="line">rm ~/miniconda3/miniconda.sh</span><br><span class="line"><span class="meta"></span></span><br><span class="line"><span class="meta">#</span><span class="bash"> active</span></span><br><span class="line">source ~/miniconda3/bin/activate</span><br><span class="line">conda init --all</span><br></pre></td></tr></table></figure>
+
+<h1 id="uninstall"><a href="#uninstall" class="headerlink" title="uninstall"></a>uninstall</h1><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># Find Conda base directory so you remove the exact path</span></span><br><span class="line">conda info --base</span><br><span class="line"></span><br><span class="line"><span class="comment"># Revert shell initialization scripts (strips Conda blocks from  ~/.bashrc ,  ~/.zshrc , etc.)</span></span><br><span class="line">conda init --reverse --all</span><br><span class="line"></span><br><span class="line"><span class="comment"># Delete the Conda installation directory (replace  ~/miniconda3  with the path from step 1, such as  ~/anaconda3  or  ~/conda )</span></span><br><span class="line">rm -rf ~/miniconda3</span><br><span class="line"></span><br><span class="line"><span class="comment"># Remove hidden Conda configuration and metadata files</span></span><br><span class="line">rm -rf ~/.condarc ~/.conda ~/.continuum</span><br><span class="line"></span><br><span class="line"><span class="comment"># Reload your shell and verify Conda is gone</span></span><br><span class="line"><span class="built_in">exec</span> <span class="variable">$SHELL</span></span><br><span class="line"><span class="built_in">which</span> conda</span><br></pre></td></tr></table></figure>
 
 <h1 id="proxy"><a href="#proxy" class="headerlink" title="proxy"></a>proxy</h1><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">proxy_servers:</span><br><span class="line">  http_proxy=http://10.220.69.222:1088</span><br><span class="line">  https_proxy=http://10.220.69.222:1088</span><br></pre></td></tr></table></figure>
 
@@ -6405,6 +6407,14 @@
 <h2 id="accident-delete-var-run-docker-sock"><a href="#accident-delete-var-run-docker-sock" class="headerlink" title="accident delete /var/run/docker.sock"></a>accident delete /var/run/docker.sock</h2><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">sudo systemctl stop docker</span><br><span class="line">sudo systemctl restart docker.socket</span><br><span class="line">sudo systemctl start docker</span><br></pre></td></tr></table></figure>
 
 <h2 id="check-run-image-error"><a href="#check-run-image-error" class="headerlink" title="check run image error"></a>check run image error</h2><figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">docker inspect --format=&#x27;&#123;&#123;.State.Status&#125;&#125; &#123;&#123;.State.ExitCode&#125;&#125; &#123;&#123;.State.Error&#125;&#125;&#x27; $(docker ps -alq)</span><br></pre></td></tr></table></figure>
+
+<h2 id="container-hanging"><a href="#container-hanging" class="headerlink" title="container hanging"></a>container hanging</h2><blockquote>
+<p>导致查看container状态一直hang住（e.g. dingocli cluster status受此影响）</p>
+</blockquote>
+<p><strong>solution</strong></p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># step1: locate the issue container</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># step2: Find the containerd-shim and child processes</span></span><br><span class="line">pgrep -a containerd-shim | grep &lt;container_short_id&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># step3: Query containerd directly (bypasses dockerd)</span></span><br><span class="line">sudo ctr -n moby tasks list | grep &lt;container_short_id&gt;</span><br><span class="line"></span><br><span class="line"><span class="comment"># step4: Kill the stuck shim</span></span><br><span class="line">sudo <span class="built_in">kill</span> -9 &lt;shim_pid&gt;</span><br></pre></td></tr></table></figure>
+
+
 
 ]]></content>
       <categories>
@@ -15265,8 +15275,8 @@
 <td>space + z</td>
 </tr>
 <tr>
-<td></td>
-<td></td>
+<td>switch mode</td>
+<td>n</td>
 </tr>
 <tr>
 <td></td>
@@ -20374,6 +20384,22 @@ So later in the script, you can safely loop through options using:
 <li><p>设置编码</p>
 <figure class="highlight shell"><table><tr><td class="code"><pre><span class="line">:set fileencoding=utf-8</span><br></pre></td></tr></table></figure></li>
 </ul>
+<h1 id="shortcut"><a href="#shortcut" class="headerlink" title="shortcut"></a>shortcut</h1><table>
+<thead>
+<tr>
+<th>Shortcut</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>u  /  Ctrl + r</td>
+<td>Undo / redo</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
 <h1 id="command"><a href="#command" class="headerlink" title="command"></a>command</h1><h2 id="type-M"><a href="#type-M" class="headerlink" title="type ^M"></a>type <code>^M</code></h2><blockquote>
 <p>equal <code>\r</code></p>
 </blockquote>
@@ -21053,6 +21079,162 @@ So later in the script, you can safely loop through options using:
       </categories>
       <tags>
         <tag>Agent</tag>
+      </tags>
+  </entry>
+  <entry>
+    <title>c</title>
+    <url>/2026/12/17/c/</url>
+    <content><![CDATA[<h1 id="source-code"><a href="#source-code" class="headerlink" title="source code"></a>source code</h1><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Platform</th>
+<th>Clone Command</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Apple Libc</td>
+<td>macOS (uses _stdio.h )</td>
+<td>git clone <a href="https://github.com/apple-oss-distributions/Libc.git">https://github.com/apple-oss-distributions/Libc.git</a></td>
+</tr>
+<tr>
+<td>glibc</td>
+<td>Most Linux distros</td>
+<td>git clone <a href="https://sourceware.org/git/glibc.git">https://sourceware.org/git/glibc.git</a></td>
+</tr>
+<tr>
+<td>musl</td>
+<td>Alpine / lightweight Linux</td>
+<td>git clone <a href="https://git.musl-libc.org/git/musl">https://git.musl-libc.org/git/musl</a></td>
+</tr>
+</tbody></table>
+<h1 id="compile"><a href="#compile" class="headerlink" title="compile"></a>compile</h1><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>-o <file></td>
+<td>Set the output binary or object filename (default is a.out )</td>
+<td>cc main.c -o app</td>
+</tr>
+<tr>
+<td>-c</td>
+<td>Compile to an object file ( .o ) without linking</td>
+<td>cc -c util.c</td>
+</tr>
+<tr>
+<td>-Wall -Wextra</td>
+<td>Enable standard and extra compiler warnings</td>
+<td>cc -Wall -Wextra main.c</td>
+</tr>
+<tr>
+<td>-Werror</td>
+<td>Treat all warnings as compile errors</td>
+<td>cc -Wall -Werror main.c</td>
+</tr>
+<tr>
+<td>-std=<ver></td>
+<td>Select the C language standard ( c99 , c11 , c17 , c23 )</td>
+<td>cc -std=c17 main.c</td>
+</tr>
+<tr>
+<td>-g</td>
+<td>Include debug symbols for gdb / lldb</td>
+<td>cc -g main.c -o app</td>
+</tr>
+<tr>
+<td>-O0 / -O2 / -O3</td>
+<td>Set optimization level ( -O0 for debugging, -O2 for release)</td>
+<td>cc -O2 main.c -o app</td>
+</tr>
+<tr>
+<td>-I<dir></td>
+<td>Add a directory to the #include header search path</td>
+<td>cc -I./include main.c</td>
+</tr>
+<tr>
+<td>-L<dir></td>
+<td>Add a directory to the library search path</td>
+<td>cc -L./lib main.c -lfoo</td>
+</tr>
+<tr>
+<td>-l<name></td>
+<td>Link against a library (for example, -lm for math, -lpthread )</td>
+<td>cc main.c -lm</td>
+</tr>
+<tr>
+<td>-D<NAME>[=VAL]</td>
+<td>Define a preprocessor macro from the command line</td>
+<td>cc -DDEBUG=1 main.c</td>
+</tr>
+<tr>
+<td>-fsanitize=address,undefined</td>
+<td>Detect memory errors and undefined behavior at runtime</td>
+<td>cc -g -fsanitize=address,undefined main.c</td>
+</tr>
+</tbody></table>
+<h1 id="symbol"><a href="#symbol" class="headerlink" title="symbol"></a>symbol</h1><table>
+<thead>
+<tr>
+<th align="left">Specifier</th>
+<th align="left">Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>%d</code></td>
+<td align="left">Print as decimal integer</td>
+</tr>
+<tr>
+<td align="left"><code>%6d</code></td>
+<td align="left">Print as decimal integer, at least 6 characters wide</td>
+</tr>
+<tr>
+<td align="left"><code>%f</code></td>
+<td align="left">Print as floating-point number</td>
+</tr>
+<tr>
+<td align="left"><code>%6f</code></td>
+<td align="left">Print as floating-point number, at least 6 characters wide</td>
+</tr>
+<tr>
+<td align="left"><code>%.2f</code></td>
+<td align="left">Print as floating-point number, 2 digits after the decimal point</td>
+</tr>
+<tr>
+<td align="left"><code>%6.2f</code></td>
+<td align="left">Print as floating-point number, at least 6 characters wide and 2 digits after the decimal point</td>
+</tr>
+<tr>
+<td align="left"><code>%o</code></td>
+<td align="left">Print as octal integer</td>
+</tr>
+<tr>
+<td align="left"><code>%x</code></td>
+<td align="left">Print as hexadecimal integer</td>
+</tr>
+<tr>
+<td align="left"><code>%c</code></td>
+<td align="left">Print as a single character</td>
+</tr>
+<tr>
+<td align="left"><code>%s</code></td>
+<td align="left">Print as a character string</td>
+</tr>
+<tr>
+<td align="left"><code>%%</code></td>
+<td align="left">Print a literal <code>%</code> character</td>
+</tr>
+</tbody></table>
+]]></content>
+      <categories>
+        <category>c</category>
+      </categories>
+      <tags>
+        <tag>lang</tag>
       </tags>
   </entry>
 </search>
